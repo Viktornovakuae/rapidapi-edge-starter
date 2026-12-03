@@ -1,0 +1,42 @@
+{
+  "name": "AI Research Agent — URL to Clean Markdown (RapidAPI)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "1",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://web-to-markdown-ai-metadata-extractor.p.rapidapi.com/v1/extract",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "url", "value": "https://example.com" },
+            { "name": "stripBoilerplate", "value": "true" }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "x-rapidapi-key", "value": "YOUR_RAPIDAPI_KEY" },
+            { "name": "x-rapidapi-host", "value": "web-to-markdown-ai-metadata-extractor.p.rapidapi.com" }
+          ]
+        }
+      },
+      "id": "2",
+      "name": "Web2Markdown API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [[{ "node": "Web2Markdown API", "type": "main", "index": 0 }]]
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "name": "SaaS Signup Anti-Fraud — Block Disposable Emails (RapidAPI)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "signup-check"
+      },
+      "id": "1",
+      "name": "Signup Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://disposable-email-verifier-domain-dns-intelligence.p.rapidapi.com/v1/email/verify",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "email", "value": "={{ $json.body.email }}" }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "x-rapidapi-key", "value": "YOUR_RAPIDAPI_KEY" },
+            { "name": "x-rapidapi-host", "value": "disposable-email-verifier-domain-dns-intelligence.p.rapidapi.com" }
+          ]
+        }
+      },
+      "id": "2",
+      "name": "Verify Email API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.result.verdict }}",
+              "operation": "notEqual",
+              "value2": "disposable"
+            }
+          ]
+        }
+      },
+      "id": "3",
+      "name": "Block Burner Emails",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [700, 300]
+    }
+  ],
+  "connections": {
+    "Signup Webhook": {
+      "main": [[{ "node": "Verify Email API", "type": "main", "index": 0 }]]
+    },
+    "Verify Email API": {
+      "main": [[{ "node": "Block Burner Emails", "type": "main", "index": 0 }]]
+    }
+  }
+}
