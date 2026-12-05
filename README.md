@@ -1,19 +1,32 @@
-# Edge Micro-APIs Starter Kit (Cloudflare Workers + RapidAPI + Zyla)
+# Edge Micro-APIs & MCP Server Starter Kit (Cloudflare Workers + MCP + x402 + RapidAPI + Zyla)
 
-A collection of **12 ultra-fast (<20ms) developer, AI-agent, fintech, and marketing utility micro-APIs** running on **Cloudflare Edge (zero cold starts, zero external database dependencies)** — ready to drop into **n8n**, **Make.com**, **Python**, **Node.js**, or **AI Agent tool pipelines**.
-
-## Why Edge Micro-APIs?
-Most automation workflows (n8n, Make, Zapier, LangGraph, CrewAI) break on small, annoying edge cases:
-- Feeding raw 300 KB HTML into an LLM burns tokens and breaks context windows
-- LLMs wrap JSON in markdown fences, add trailing commas, or use single quotes
-- Signup forms get flooded with disposable emails and invalid IBAN/VAT numbers
-- Scraping pipelines get blocked because nobody audited `robots.txt` or `llms.txt`
-
-Instead of spinning up Python/Node microservices or paying for bloated all-in-one SaaS suites, each utility below runs as a dedicated, stateless Cloudflare Worker with sub-20ms edge compute latency.
+A unified suite of **12 ultra-fast (<20ms) Cloudflare Workers edge micro-APIs** + **22-tool MCP Server** (including 10 B2B/RAG/Ads/E-Commerce scrapers) — ready to plug into **Cursor**, **VS Code**, **Claude Desktop**, **n8n**, **Make.com**, **Python**, **Node.js**, or **AI Agent tool pipelines**.
 
 ---
 
-## Live APIs on RapidAPI Hub (Free Tier Included)
+## Use via MCP (Cursor, VS Code, Claude Desktop, AI Agents)
+
+Connect all **22 tools** (12 Edge Micro-APIs + 10 Apify Scrapers) in one click through our unified Streamable HTTP MCP gateway (`0ms` cold starts, `100%` Glama Health):
+
+- **MCPize Cloud (30 Free Calls / Pro $15/mo / Business $49/mo):** `https://b2b-ai-rag-ads-ecommerce-mcp.mcpize.run`
+- **Unified Edge MCP Endpoint:** `https://viktorealty-x402-mcp-gateway.reconcilekit-app.workers.dev/mcp`
+- **Official MCP Registry Package:** `io.github.Viktornovakuae/b2b-ai-rag-ad-spy-ecommerce-mcp`
+- **Pay-Per-Call Autonomous Agents (x402 USDC on Base):** `https://viktorealty-x402-mcp-gateway.reconcilekit-app.workers.dev/.well-known/x402` (`$0.002–$0.003` per edge call, `$0.03–$0.05` per scraper call)
+
+### Cursor / Claude Desktop `mcp.json` Config
+```json
+{
+  "mcpServers": {
+    "viktorealty-edge-apis": {
+      "url": "https://b2b-ai-rag-ads-ecommerce-mcp.mcpize.run/mcp"
+    }
+  }
+}
+```
+
+---
+
+## Live REST APIs on RapidAPI Hub (Free Tier Included)
 
 | # | API | Best For | RapidAPI Hub |
 | :--- | :--- | :--- | :--- |
@@ -99,6 +112,7 @@ All templates live in `/n8n-templates/` — download any `.json` file and import
 
 ## Architecture Highlights
 - **Runtime**: Cloudflare Workers (TypeScript, native Web Crypto & Fetch APIs, ~5–8 KB bundle per worker)
+- **Protocols**: REST (RapidAPI / Zyla), Streamable HTTP MCP (`/mcp`), HTTP 402 USDC Micropayments (`x402`)
 - **Security**: Constant-time proxy secret verification, strict SSRF protection blocking private IPv4/localhost/non-HTTP(S), bounded response sizes & timeouts
 - **Latency**: Sub-20ms compute at Cloudflare Edge, 0ms cold starts
 
